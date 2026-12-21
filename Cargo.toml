@@ -34,8 +34,8 @@ hmac = "0.12"
 ureq = { version = "2", default-features = false, features = ["tls", "json"] }
 
 # Minecraft protocol of Horizon, pinned to one commit
-horizon-protocol = { git = "https://github.com/horizon-rust/horizon", rev = "41f822b659789780f58d32c63ddfb6887ea1b8bf" }
-horizon-world = { git = "https://github.com/horizon-rust/horizon", rev = "41f822b659789780f58d32c63ddfb6887ea1b8bf" }
+horizon-protocol = { git = "https://github.com/horizon-rust/horizon", rev = "7081b952ab7a5e61549e7848367a1191cd4bde29" }
+horizon-world = { git = "https://github.com/horizon-rust/horizon", rev = "7081b952ab7a5e61549e7848367a1191cd4bde29" }
 
 # Internal workspace crate linkages
 zenith-wire = { path = "crates/zenith-wire" }
@@ -60,3 +60,7 @@ lto = "fat"
 codegen-units = 1
 panic = "unwind"
 strip = true
+
+[patch.crates-io]
+# Horizon patches libmimalloc-sys (v3 / mi_thread_id); keep in sync with Horizon rev above.
+libmimalloc-sys = { git = "https://github.com/horizon-rust/horizon", rev = "7081b952ab7a5e61549e7848367a1191cd4bde29" }

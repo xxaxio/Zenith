@@ -3,6 +3,10 @@
 use horizon_protocol::buf::{Codec, Writer};
 use horizon_protocol::packets::play::{CommandNode, Commands};
 
+/// Horizon 26.4 pinned argument parser registry IDs (`minecraft:word` and `minecraft:greedy_string`).
+const WORD_PARSER: i32 = 62;
+const GREEDY_STRING_PARSER: i32 = 20;
+
 /// Builds the Zenith command tree packet payload for Play state (Packet ID 16).
 #[must_use]
 pub fn build_commands_payload() -> Vec<u8> {
@@ -64,7 +68,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "player".to_string(),
-            parser: Some((5, vec![0])), // 5 = brigadier:string, 0 = single word
+            parser: Some((WORD_PARSER, Vec::new())), // 5 = brigadier:string, 0 = single word
             suggestions: None,
         });
     }
@@ -122,7 +126,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "group".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -149,7 +153,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: vec![create_weight_idx],
             redirect: None,
             name: "name".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -160,7 +164,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "weight".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -186,7 +190,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "group".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -213,7 +217,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: vec![sw_val_idx],
             redirect: None,
             name: "group".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -224,7 +228,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "weight".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -251,7 +255,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: vec![add_plr_idx],
             redirect: None,
             name: "group".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -262,7 +266,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "player".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -289,7 +293,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: vec![rem_plr_idx],
             redirect: None,
             name: "group".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
 
@@ -300,7 +304,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "player".to_string(),
-            parser: Some((5, vec![0])),
+            parser: Some((WORD_PARSER, Vec::new())),
             suggestions: None,
         });
     }
@@ -328,7 +332,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "message".to_string(),
-            parser: Some((5, vec![2])), // 2 = greedy phrase
+            parser: Some((GREEDY_STRING_PARSER, Vec::new())), // greedy phrase
             suggestions: None,
         });
     }
@@ -356,7 +360,7 @@ pub fn build_commands_payload() -> Vec<u8> {
             children: Vec::new(),
             redirect: None,
             name: "message".to_string(),
-            parser: Some((5, vec![2])), // 2 = greedy phrase
+            parser: Some((GREEDY_STRING_PARSER, Vec::new())), // greedy phrase
             suggestions: None,
         });
     }
